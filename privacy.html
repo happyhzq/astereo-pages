@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f0e8" />
     <title>Astereo Privacy Policy</title>
-    <link rel="stylesheet" href="/legal.css" />
+    <link rel="stylesheet" href="legal.css" />
   </head>
   <body>
     <main class="legal-page">
       <p class="eyebrow">Astereo</p>
       <h1>Privacy Policy</h1>
-      <p class="updated">Effective date: May 26, 2026</p>
+      <p class="updated">Effective date: July 14, 2026</p>
 
       <section>
         <h2>Overview</h2>
@@ -27,8 +27,13 @@
         <p>
           The iOS app does not collect analytics, identifiers, contacts,
           location, photos, camera input, microphone input, or payment data.
-          Device names and room URLs are stored locally on the user's device so
-          the app can reconnect to the user's selected room.
+          Room URLs and their room access capabilities are stored locally on
+          the user's device so the app can reconnect. Device names, channel
+          roles, readiness, latency, drift, and volume are sent to the selected
+          room server and shared transiently with authenticated devices in that
+          room so participants can coordinate playback. This room status is
+          removed from server memory when a device disconnects or the service
+          restarts.
         </p>
       </section>
 
@@ -36,9 +41,16 @@
         <h2>Audio Files and Room Servers</h2>
         <p>
           Astereo rooms are served by the room server selected by the user. When
-          a user uploads an audio file to a room server, that file is stored on
-          that server only so devices in the same room can play it. Astereo does
-          not use uploaded audio for advertising, profiling, or resale.
+          a user uploads an audio file to a room server, its filename and audio
+          content are stored on that server only so authenticated devices in the
+          same room can play it. Astereo does not use uploaded audio for
+          advertising, profiling, or resale.
+        </p>
+        <p>
+          On the Astereo-operated review server, the current uploaded file is
+          deleted when another file replaces it, when the service restarts, or
+          by an automatic deletion scheduled 24 hours after upload, whichever comes first. A self-hosted room server is
+          operated by its owner and may use different retention settings.
         </p>
       </section>
 
@@ -46,16 +58,35 @@
         <h2>External Audio Sources</h2>
         <p>
           External source sharing uses browser-level capture permission on the
-          source device. Astereo does not bypass DRM and cannot capture protected
-          audio when the operating system or browser blocks capture.
+          source device. Audio is sent directly to receiving room devices using
+          WebRTC and is not stored by the Astereo room server; the server relays
+          only connection signaling and live room status. Astereo does not
+          bypass DRM and cannot capture protected audio when the operating system
+          or browser blocks capture.
+        </p>
+      </section>
+
+      <section>
+        <h2>Security and Network Processing</h2>
+        <p>
+          Protected rooms use a shared access capability contained in the room
+          link. Anyone who receives that complete link can join and control that
+          room, so users should share it only with intended participants. The
+          Astereo server code does not persist IP addresses or access logs, but a
+          hosting or network provider may process connection metadata under its
+          own terms.
         </p>
       </section>
 
       <section>
         <h2>Contact</h2>
         <p>
-          For support, visit the Astereo support page at
-          <a href="/support.html">/support.html</a>.
+          Astereo is operated by the Astereo project. For privacy questions or
+          deletion requests, email
+          <a href="mailto:bradhe@icloud.com">bradhe@icloud.com</a> or visit the
+          <a href="support.html">support page</a>. Do not include audio files,
+          complete room links, access capabilities, passwords, or other
+          sensitive data in an initial request.
         </p>
       </section>
     </main>
